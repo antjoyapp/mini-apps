@@ -152,7 +152,7 @@ details p{margin:8px 0 0;color:var(--muted)}
       <summary>Sprachbefehle</summary>
       <p>„weiter“ oder „fertig“: nächster Schritt. „Pause“: anhalten. „los“: fortsetzen. „zurück“: Schritt zurück. „länger“: 15 Sekunden mehr. „Zeit“: Restzeit ansagen.</p>
     </details>
-    <p class="meta rule">Progression mit Hanteln: Mit 3 × 10 beginnen (Pullover, Seitheben, Reverse Flys, Flys am Boden: 3 × 12) und um je 1 Wiederholung steigern. Gelingen 3 × 12 sauber (Pullover, Seitheben, Reverse Flys, Flys am Boden: 3 × 15), Gewicht erhöhen, oben unter „Hanteln“ eintragen und wieder mit 3 × 8 beginnen. Ohne Hanteln: Wiederholungen schrittweise steigern. Wiederholungen passt du hier mit − und + an.</p>
+    <p class="meta rule">Progression mit Hanteln: Mit 3 × 12 beginnen und um je 1 Wiederholung steigern. Gelingen 3 × 15 sauber, Gewicht erhöhen, oben unter „Hanteln“ eintragen und wieder mit 3 × 12 beginnen. Ohne Hanteln: Wiederholungen schrittweise steigern. Wiederholungen passt du hier mit − und + an.</p>
   </section>
 </div>
 
@@ -171,21 +171,21 @@ const PLAN = {
   blocks:[
     {rounds:3, ex:[{id:"chin", name:"Chin-ups", reps:6, how:"Untergriff, schulterbreit greifen und Körper nach oben ziehen."}]},
     {rounds:3, ex:[
-      {id:"bbrow", name:"Langhantel-Rudern vorgebeugt", reps:8, gear:"lh", how:"Knie leicht gebeugt, Rücken gerade, Oberkörper fast waagerecht. Stange zum Bauchnabel ziehen, Ellenbogen nah am Körper."},
-      {id:"floorpress", name:"Kurzhantel-Bodendrücken", reps:10, gear:"kh", how:"Rückenlage, Knie gebeugt, Hanteln über der Brust. Senken, bis die Oberarme den Boden berühren, kurz ablegen, dann hochdrücken."}]},
+      {id:"bbrow", name:"Langhantel-Rudern vorgebeugt", reps:12, gear:"lh", how:"Knie leicht gebeugt, Rücken gerade, Oberkörper fast waagerecht. Stange zum Bauchnabel ziehen, Ellenbogen nah am Körper."},
+      {id:"floorpress", name:"Kurzhantel-Bodendrücken", reps:12, gear:"kh", how:"Rückenlage, Knie gebeugt, Hanteln über der Brust. Senken, bis die Oberarme den Boden berühren, kurz ablegen, dann hochdrücken."}]},
     {rounds:3, ex:[
       {id:"tyson", name:"Mike-Tyson-Push-ups", reps:12, how:"Dynamisch nach hinten unten und dann nach vorne drücken."},
       {id:"pullover", name:"Kurzhantel-Pullover", reps:12, gear:"kh1", how:"Rückenlage, eine Hantel mit beiden Händen über der Brust. Arme leicht gebeugt nach hinten über den Kopf senken, bis knapp über den Boden, dann zurück."}]},
     {rounds:3, ex:[{id:"dbpress", name:"Kurzhantel-Schulterdrücken", reps:12, gear:"kh", how:"Stehend, Hanteln auf Schulterhöhe, Bauch fest. Beide über den Kopf drücken, kontrolliert zurück."}]},
     {rounds:3, ex:[
       {id:"dips", name:"Dips", reps:12, how:"Hände hinter dem Körper abstützen, Arme beugen und strecken."},
-      {id:"dbcurl", name:"Kurzhantel-Curls", reps:10, gear:"kh", how:"Untergriff, Ellenbogen bleiben am Körper. Ohne Schwung hoch, langsam ablassen."}]},
+      {id:"dbcurl", name:"Kurzhantel-Curls", reps:12, gear:"kh", how:"Untergriff, Ellenbogen bleiben am Körper. Ohne Schwung hoch, langsam ablassen."}]},
     {rounds:3, ex:[
       {id:"decline", name:"Erhöhte Push-ups", reps:12, how:"Füße erhöht, Körper gerade, kontrolliert runter und hoch drücken."},
-      {id:"dbhammer", name:"Hammer Curls", reps:10, gear:"kh", how:"Handflächen zeigen zueinander, Ellenbogen am Körper, ohne Schwung."}]},
+      {id:"dbhammer", name:"Hammer Curls", reps:12, gear:"kh", how:"Handflächen zeigen zueinander, Ellenbogen am Körper, ohne Schwung."}]},
     {rounds:3, ex:[
-      {id:"dbtri", name:"Trizeps über Kopf", reps:8, gear:"kht", how:"Eine Hantel mit beiden Händen hinter den Kopf senken, Ellenbogen zeigen nach oben. Arme strecken."},
-      {id:"concurl", name:"Konzentrations-Curls", reps:10, gear:"kh2", how:"Je Arm: sitzend, Ellenbogen innen am Oberschenkel abstützen. Ohne Schwung hochbeugen, langsam ablassen. Erst links, dann rechts."}]},
+      {id:"dbtri", name:"Trizeps über Kopf", reps:12, gear:"kht", how:"Eine Hantel mit beiden Händen hinter den Kopf senken, Ellenbogen zeigen nach oben. Arme strecken."},
+      {id:"concurl", name:"Konzentrations-Curls", reps:12, gear:"kh2", how:"Je Arm: sitzend, Ellenbogen innen am Oberschenkel abstützen. Ohne Schwung hochbeugen, langsam ablassen. Erst links, dann rechts."}]},
     {rounds:3, ex:[
       {id:"lateral", name:"Seitheben", reps:12, gear:"khl", how:"Arme leicht gebeugt seitlich bis Schulterhöhe heben, kurz halten, langsam ablassen. Kein Schwung."},
       {id:"rearfly", name:"Reverse Flys", reps:12, gear:"khl", how:"Vorgebeugt wie beim Rudern, Arme leicht gebeugt seitlich nach außen heben, Schulterblätter zusammen."},
@@ -202,13 +202,13 @@ let S = {reps:{}, rest:60, sound:true, speak:true, log:[]};
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch(e) {}
 S.kg = Object.assign({}, KG0, S.kg);
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} }
-// Plan-Version 5 (Stand 25.11.2026): Langhantel 30 kg, Trizeps 12,5 kg, diese beiden Übungen wieder ab 3 × 8.
-// Andere Wiederholungen aus Version 4 bleiben, ältere Stände werden verworfen.
-if (S.plan !== 5){
-  if (S.plan !== 4) S.reps = {};
+// Plan-Version 6 (Stand 29.11.2026): Alle Hantelübungen starten mit 3 × 12.
+// Langhantel 30 kg, Trizeps 12,5 kg. Andere Wiederholungen aus Version 4 und 5 bleiben, ältere Stände werden verworfen.
+if (S.plan !== 6){
+  if (S.plan !== 4 && S.plan !== 5) S.reps = {};
   S.kg.lh = KG0.lh; S.kg.kht = KG0.kht;
-  delete S.reps.bbrow; delete S.reps.dbtri;
-  S.plan = 5; save();
+  for (const id of ["bbrow", "floorpress", "dbcurl", "dbhammer", "dbtri", "concurl"]) delete S.reps[id];
+  S.plan = 6; save();
 }
 const reps = ex => (S.reps[ex.id] ?? ex.reps);
 
