@@ -102,7 +102,7 @@ details p{margin:8px 0 0;color:var(--muted)}
   <section class="stage" aria-label="Aktueller Schritt">
     <div class="top">
       <h1>Training</h1>
-      <p class="meta" id="clock">0:00 von 70:00</p>
+      <p class="meta" id="clock">0:00 von 73:00</p>
     </div>
     <div class="bar" aria-hidden="true"><i id="prog"></i></div>
     <p class="phase" id="phase">Bereit</p>
@@ -111,7 +111,7 @@ details p{margin:8px 0 0;color:var(--muted)}
         <circle class="ring-track" cx="100" cy="100" r="88" fill="none" stroke-width="14"/>
         <circle id="ring" class="ring" cx="100" cy="100" r="88" fill="none" stroke-width="14" stroke-linecap="round" stroke-dasharray="552.92" stroke-dashoffset="0"/>
       </svg>
-      <div class="center"><div class="big" id="big">70</div><div class="small" id="small">Minuten</div></div>
+      <div class="center"><div class="big" id="big">73</div><div class="small" id="small">Minuten</div></div>
     </div>
     <div aria-live="polite">
       <div class="title" id="title">Oberkörper zu Hause</div>
@@ -169,13 +169,14 @@ const PLAN = {
     "Butterfly Forward Press: 10 Sek."
   ]},
   blocks:[
-    {rounds:3, ex:[{id:"chin", name:"Chin-ups", reps:6, how:"Untergriff, schulterbreit greifen und Körper nach oben ziehen."}]},
+    {rounds:3, ex:[{id:"pullup", name:"Weite Klimmzüge", reps:6, how:"Obergriff, Handflächen nach vorne, etwa 1,5-mal schulterbreit. Ellenbogen nach unten zur Hüfte ziehen, Brust zur Stange, bis das Kinn über der Stange ist. Langsam ganz ablassen."}]},
+    {rounds:2, ex:[{id:"negpull", name:"Negative weite Klimmzüge", reps:4, how:"Gleicher Griff wie oben. Hochspringen oder hochsteigen, oben kurz halten, dann in 4–5 Sekunden bis zu gestreckten Armen ablassen."}]},
     {rounds:3, ex:[
       {id:"bbrow", name:"Langhantel-Rudern vorgebeugt", reps:12, gear:"lh", how:"Knie leicht gebeugt, Rücken gerade, Oberkörper fast waagerecht. Stange zum Bauchnabel ziehen, Ellenbogen nah am Körper."},
       {id:"floorpress", name:"Kurzhantel-Bodendrücken", reps:12, gear:"kh", how:"Rückenlage, Knie gebeugt, Hanteln über der Brust. Senken, bis die Oberarme den Boden berühren, kurz ablegen, dann hochdrücken."}]},
     {rounds:3, ex:[
       {id:"tyson", name:"Mike-Tyson-Push-ups", reps:12, how:"Dynamisch nach hinten unten und dann nach vorne drücken."},
-      {id:"pullover", name:"Kurzhantel-Pullover", reps:12, gear:"kh1", how:"Rückenlage, eine Hantel mit beiden Händen über der Brust. Arme leicht gebeugt nach hinten über den Kopf senken, bis knapp über den Boden, dann zurück."}]},
+      {id:"pullover", name:"Kurzhantel-Pullover", reps:12, gear:"kh1", how:"Der Länge nach auf dem Bett, Kopf an der Bettkante. Eine Hantel mit beiden Händen über der Brust. Arme leicht gebeugt hinter den Kopf senken, bis die Oberarme etwa neben den Ohren sind (20–30 cm unter der Waagerechten) und der Lat gedehnt ist, dann zurück. Rippen unten, kein Hohlkreuz."}]},
     {rounds:3, ex:[{id:"dbpress", name:"Kurzhantel-Schulterdrücken", reps:12, gear:"kh", how:"Stehend, Hanteln auf Schulterhöhe, Bauch fest. Beide über den Kopf drücken, kontrolliert zurück."}]},
     {rounds:3, ex:[
       {id:"dips", name:"Dips", reps:12, how:"Hände hinter dem Körper abstützen, Arme beugen und strecken."},
@@ -193,7 +194,7 @@ const PLAN = {
     {rounds:1, ex:[{id:"plank", name:"Planking", dur:60, how:"Unterarme unter den Schultern, Körper gerade, Bauch und Po fest."}]}
   ],
   cooldown:{dur:300, items:["Dein bisheriges Dehnprogramm."]},
-  min:70
+  min:73
 };
 
 const KEY = "trainingsplan-v1";
@@ -202,13 +203,17 @@ let S = {reps:{}, rest:60, sound:true, speak:true, log:[]};
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch(e) {}
 S.kg = Object.assign({}, KG0, S.kg);
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} }
-// Plan-Version 6 (Stand 29.11.2026): Alle Hantelübungen starten mit 3 × 12.
-// Langhantel 30 kg, Trizeps 12,5 kg. Andere Wiederholungen aus Version 4 und 5 bleiben, ältere Stände werden verworfen.
-if (S.plan !== 6){
-  if (S.plan !== 4 && S.plan !== 5) S.reps = {};
-  S.kg.lh = KG0.lh; S.kg.kht = KG0.kht;
-  for (const id of ["bbrow", "floorpress", "dbcurl", "dbhammer", "dbtri", "concurl"]) delete S.reps[id];
-  S.plan = 6; save();
+// Plan-Version 7 (Stand 30.11.2026): weite Klimmzüge statt Chin-ups, dazu negative weite Klimmzüge.
+// Version 6 (29.11.2026): Alle Hantelübungen starten mit 3 × 12; Langhantel 30 kg, Trizeps 12,5 kg.
+// Wiederholungen und Gewichte aus Version 6 bleiben; aus Version 4 und 5 bleiben die Wiederholungen ohne Hantelübungen.
+if (S.plan !== 7){
+  if (S.plan !== 6){
+    if (S.plan !== 4 && S.plan !== 5) S.reps = {};
+    S.kg.lh = KG0.lh; S.kg.kht = KG0.kht;
+    for (const id of ["bbrow", "floorpress", "dbcurl", "dbhammer", "dbtri", "concurl"]) delete S.reps[id];
+  }
+  delete S.reps.chin;
+  S.plan = 7; save();
 }
 const reps = ex => (S.reps[ex.id] ?? ex.reps);
 
